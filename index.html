@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gourmet</title>
+<style>
+* {
+box-sizing: border-box;
+}
+
+header {
+background-color: rgb(116, 8, 2);
+color: rgb(7, 1, 13);
+max-width: 800px;
+margin: 0 auto 20px auto;
+border: 5px solid #670a0a;
+padding: 16px;
+/* Flexbox para colocar a imagem ao lado do texto */
+display: flex;
+align-items: center;
+justify-content: space-around;
+gap: 20px;
+}
+
+header .header-texto {
+text-align: center;
+}
+
+img {
+height: 150px;
+width: 150px;
+object-fit: cover;
+border-radius: 8px;
+}
+
+main {
+background-color: rgb(192, 58, 74);
+color: rgb(7, 1, 1);
+max-width: 800px;
+margin: 0 auto;
+border: 5px solid #060105;
+padding: 16px;
+text-align: center;
+}
+
+/* Estilização da seção de curtidas */
+.likes-container {
+text-align: center;
+margin-top: 20px;
+}
+
+.btn-curtir {
+background-color: #f40eab;
+color: white;
+border: none;
+padding: 12px 24px;
+font-size: 1.2rem;
+font-weight: bold;
+border-radius: 25px;
+cursor: pointer;
+transition: transform 0.1s ease-in-out;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-curtir:hover {
+transform: scale(1.05);
+}
+
+.btn-curtir:active {
+transform: scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="imagem-blog.png" alt="Ilustração do blog">
+<div class="header-texto">
+<h1>Ateliê culinario</h1>
+<p>Erik e suas receitas</p>
+</div>
+</header>
+
+<main>
+<h2>Brigadeiro Brasileiro</h2>
+<p>Por: Erik Ramalho</p>
+<p>1 caixa de leite condensado
+    2 caixa de creme de leite 
+    1 colher de margarina
+    1 xicara de achocolatado meio amargo 
+    Modo de preparo:
+    Em uma panela adicione 1 caixa de leite condesado junto com o achocolatado e misture, 
+    logo depois adicione 1 caixa de creme de leite e 1 colher de margarina e misture,
+    depois deixe cozinhando o brigadeiro em fogo alto sem para parar de mexer ate chegar 
+    o ponto de cair em bloco, depois passe para um prato untado e leve a geladeira.
+</p>
+</main>
+
+<!-- Seção de curtidas abaixo do main -->
+<div class="likes-container">
+<button id="btn-like" class="btn-curtir">
+❤️ <span id="contador">0</span> Curtidas
+</button>
+</div>
+
+<!-- Script JavaScript para fazer a contagem funcionar -->
+<script>
+let contadorCurtidas = 0;
+const botao = document.getElementById('btn-like');
+const displayContador = document.getElementById('contador');
+
+botao.addEventListener('click', () => {
+contadorCurtidas++;
+displayContador.textContent = contadorCurtidas;
+});
+</script>
+
+</body>
+</html>
